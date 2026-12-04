@@ -236,10 +236,10 @@ function togglePlayers() {
 }
 
 /* Display preference only — deliberately not snapshotted, so undo never flips sides.
-   Swap is only offered on the interstitial, so animate the panel as a vertical-axis
-   card flip (the natural metaphor for swapping left/right) and swap the content at
-   the edge-on midpoint, so the names never appear mirrored. */
+   Between matchups, animate the card as it changes sides. */
 function swapSides() {
+  if (swapping) return;
+  menuOpen = false;
   const card = app.querySelector('.itl');
   if (S.phase === 'between' && card && card.animate) {
     if (navigator.vibrate) navigator.vibrate(15);
@@ -660,6 +660,7 @@ function renderGame() {
     <div class="menu-backdrop" onpointerdown="toggleMenu()"></div>
     <div class="menu">
       ${S.future.length ? `<button onclick="menuRedo()">${icons.redo(18)} Redo</button><div class="menu-sep"></div>` : ''}
+      ${S.phase !== 'done' ? `<button onclick="swapSides()">${icons.swap(18)} Swap sides</button>` : ''}
       <button onclick="askRestart(true)">Restart game</button>
       <button class="danger" onclick="askRestart(false)">New teams</button>
       <div class="menu-sep"></div>
